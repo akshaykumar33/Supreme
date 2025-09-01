@@ -7,11 +7,10 @@ import Image from "next/image";
 interface VehicleSlideProps {
   title: string;
   description: string;
-  imageSrc: string;
+  videoSrc: string;
   altText: string;
 }
 
-// Animation config (change as desired)
 const fadeIn = {
   from: { opacity: 0, transform: "translateY(32px)" },
   to: { opacity: 1, transform: "translateY(0)" },
@@ -21,7 +20,7 @@ const fadeIn = {
 const VehicleSlide: FC<VehicleSlideProps> = ({
   title,
   description,
-  imageSrc,
+  videoSrc,
   altText,
 }) => {
   const styles = useSpring(fadeIn);
@@ -56,13 +55,16 @@ const VehicleSlide: FC<VehicleSlideProps> = ({
 
           {/* Car Image Area (Much Bigger, Centered) */}
           <div className="flex-grow flex items-center justify-center relative w-full md:w-auto h-[45vh] max-w-3xl">
-            <Image
-              width={1280}
-              height={480}
-              src={imageSrc}
-              alt={altText}
+            <video
+              width="1280"
+              height="480"
+              src={videoSrc}
               className="w-full h-full object-contain opacity-80 drop-shadow-xl"
-              priority
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-label={altText}
             />
 
             {/* Nav Bar + Pause Button */}

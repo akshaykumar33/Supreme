@@ -8,7 +8,7 @@ const Hero: FC = () => {
       {/* Background Video */}
       <video
         className="absolute top-0 left-0 w-full h-full object-cover"
-        src="/assets/video.mp4"
+        src="/assets/supreme_group_assets/automotive.224e7418884105595114.mp4"
         autoPlay
         loop
         muted
