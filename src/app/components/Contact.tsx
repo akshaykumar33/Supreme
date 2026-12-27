@@ -1,73 +1,75 @@
 "use client";
 
-import { FC } from 'react';
+import { FormEvent, useState } from "react";
 
-const ContactPage: FC = () => {
+const field =
+  "mt-2 block w-full rounded-xl border border-ink/40 bg-white px-4 py-3 text-base text-ink focus:border-brand";
+
+export default function Contact() {
+  const [opened, setOpened] = useState(false);
+
+  // There is no mail server behind this site, so the form hands over to the visitor's own mail app.
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const body = `${data.get("message")}\n\n${data.get("fullname")}\n${data.get("email")}`;
+    window.location.href = `mailto:info@supremegroup.co.in?subject=${encodeURIComponent(String(data.get("subject")))}&body=${encodeURIComponent(body)}`;
+    setOpened(true);
+  }
+
   return (
-    <div
-      className="min-h-screen w-full bg-[#0067B1] flex items-center justify-center overflow-x-auto px-4 sm:px-8"
-      style={{ minWidth: 1100 }}
-    >
-      <section
-        className="flex flex-col md:flex-row justify-center items-start md:items-center gap-y-10 gap-x-[120px] max-w-[95vw] w-full max-w-[1400px]"
-      >
-        {/* Left Section */}
-        <div className="flex flex-col max-w-md text-white">
-          <h1 className="text-4xl font-medium tracking-wide leading-tight mb-4 md:text-[46px]">
-            Get in touch
-          </h1>
-          <hr className="border-t-4 border-white w-[50px] mb-8" />
-          <p className="mb-8 text-xl text-[#e4f0f9]">For general enquiries</p>
-          <div className="text-lg leading-relaxed font-normal">
-            <b className="block font-semibold mb-1">Address :</b>
-            <p className="mb-5">110, 16th Road, Chembur, Mumbai – 400071</p>
-            <b className="block font-semibold mb-1">Phone :</b>
-            <p className="mb-5">+91 22 25208822</p>
-            <b className="block font-semibold mb-1">Email :</b>
-            <p>info@supremegroup.co.in</p>
-          </div>
+    <section id="contact" className="mx-auto max-w-7xl px-4 py-10 sm:px-8 lg:py-16">
+      <div className="grid gap-10 rounded-3xl bg-well p-6 sm:p-10 lg:grid-cols-[4fr_6fr] lg:p-14">
+        <div>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Get in touch</h2>
+          <p className="mt-3 text-lg text-soft">For general enquiries</p>
+          <address className="mt-8 space-y-5 text-lg not-italic">
+            <p>
+              110, 16th Road, Chembur,
+              <br />
+              Mumbai 400071
+            </p>
+            <p>
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-brand" href="tel:+912225208822">
+                +91 22 25208822
+              </a>
+              <br />
+              <a className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-brand" href="mailto:info@supremegroup.co.in">
+                info@supremegroup.co.in
+              </a>
+            </p>
+          </address>
         </div>
-
-        {/* Right Section (Form) */}
-        <div className="flex-grow max-w-lg w-full">
-          <form autoComplete="off" className="flex flex-col gap-8">
-            <input
-              type="text"
-              name="fullname"
-              placeholder="Full name"
-              autoComplete="off"
-              className="bg-transparent border-b-2 border-[#B2CCE3] text-white placeholder-white placeholder-opacity-75 py-2 px-0 text-lg focus:outline-none focus:border-white transition font-inter font-normal"
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="E-mail"
-              autoComplete="off"
-              className="bg-transparent border-b-2 border-[#B2CCE3] text-white placeholder-white placeholder-opacity-75 py-2 px-0 text-lg focus:outline-none focus:border-white transition font-inter font-normal"
-            />
-            <input
-              type="text"
-              name="subject"
-              placeholder="Subject"
-              autoComplete="off"
-              className="bg-transparent border-b-2 border-[#B2CCE3] text-white placeholder-white placeholder-opacity-75 py-2 px-0 text-lg focus:outline-none focus:border-white transition font-inter font-normal"
-            />
-            <textarea
-              name="message"
-              placeholder="Message"
-              className="bg-transparent border-b-2 border-[#B2CCE3] text-white placeholder-white placeholder-opacity-75 py-2 px-0 text-lg resize-none focus:outline-none focus:border-white transition font-inter font-normal"
-            />
+        <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
+          <label className="font-medium">
+            Full name
+            <input name="fullname" type="text" autoComplete="name" required className={field} />
+          </label>
+          <label className="font-medium">
+            E-mail
+            <input name="email" type="email" autoComplete="email" required className={field} />
+          </label>
+          <label className="font-medium sm:col-span-2">
+            Subject
+            <input name="subject" type="text" required className={field} />
+          </label>
+          <label className="font-medium sm:col-span-2">
+            Message
+            <textarea name="message" rows={5} required className={field} />
+          </label>
+          <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
             <button
               type="submit"
-              className="self-start bg-white text-[#0067B1] rounded-full px-8 py-2 font-medium text-lg cursor-pointer mt-3 hover:bg-[#e8f4fa] hover:text-[#003857] transition"
+              className="h-12 rounded-full bg-brand px-8 font-medium text-white transition-colors hover:bg-brand-deep active:translate-y-px"
             >
-              Send
+              Write the email
             </button>
-          </form>
-        </div>
-      </section>
-    </div>
+            <p role="status" className="text-soft">
+              {opened ? "Your mail app should now be open with the message." : "Opens your mail app with the message filled in."}
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
   );
-};
-
-export default ContactPage;
+}

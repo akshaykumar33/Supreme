@@ -1,36 +1,29 @@
-"use client";
-
-import { FC } from "react";
-
-const Hero: FC = () => {
+export default function Hero() {
   return (
-    <main className="relative flex w-screen h-screen flex-col items-center justify-center pt-[70px]">
-      {/* Background Video */}
+    <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pt-8 pb-14 sm:px-8 lg:min-h-[calc(100dvh-72px)] lg:grid-cols-[5fr_7fr] lg:gap-14 lg:py-10">
+      <div className="arrive">
+        <h1 className="text-4xl leading-[1.04] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          Soft trims and NVH solutions
+        </h1>
+        <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-soft">
+          Performance in motion, for seamless rides. Nonwoven parts for passenger and commercial vehicles.
+        </p>
+        <a
+          href="#vehicles"
+          className="mt-8 inline-flex h-12 items-center rounded-full bg-ink px-7 font-medium text-white transition-colors hover:bg-brand active:translate-y-px"
+        >
+          Explore the vehicle
+        </a>
+      </div>
       <video
-        className="absolute top-0 left-0 w-full h-full object-cover"
+        className="arrive aspect-[4/3] w-full rounded-3xl bg-well object-cover shadow-lift [animation-delay:120ms] lg:aspect-auto lg:h-[min(72dvh,640px)]"
         src="/assets/supreme_group_assets/automotive.224e7418884105595114.mp4"
+        aria-label="Robots handling moulded trim parts on a Supreme Group production line"
         autoPlay
         loop
         muted
         playsInline
-      >
-        Your browser does not support the video tag.
-      </video>
-
-      {/* Hero Inner Text */}
-      <div className="flex flex-col items-center justify-center mt-20 text-center z-10 w-full max-w-screen-xl px-4 mx-auto">
-        <p className="text-[1.5em] font-bold mb-5 text-white">
-          Performance in motion
-        </p>
-        <h1 className="md:text-9xl font-extrabold leading-tight tracking-tight text-white">
-          Soft Trims and NVH Solutions
-        </h1>
-        <h2 className="text-2xl md:text-3xl font-light text-sky-500">
-          for seamless rides
-        </h2>
-      </div>
-    </main>
+      />
+    </section>
   );
-};
-
-export default Hero;
+}
