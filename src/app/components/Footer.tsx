@@ -8,7 +8,7 @@ const groups = [
 export default function Footer() {
   return (
     <footer className="mt-6 bg-panel">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-[2fr_1fr_1fr] sm:px-8">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-12 sm:grid-cols-[2fr_1fr_1fr] sm:px-8">
         <Image src="/assets/logo.svg" alt="Supreme Group" width={190} height={54} className="h-12 w-auto" />
         {groups.map((group) => (
           <div key={group.title}>

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --page: #e9eef2;
-  --panel: #f8fafb;
+  --page: #e4eaef;
+  --panel: #fafcfd;
   --well: #dbe3e9;
   --ink: #14212b;
   --ink-soft: #465663;
@@ -44,7 +44,8 @@ body {
 .render {
   filter: invert(1) hue-rotate(180deg) contrast(1.15);
   mix-blend-mode: multiply;
-  transform: scale(1.2);
+  transform: scale(1.25);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
 }
 
 @keyframes arrive {
@@ -64,4 +65,11 @@ body {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Studio light: bright behind the vehicle, cooler towards the edges. */
+.showroom {
+  background:
+    radial-gradient(60% 70% at 66% 42%, #ffffff 0%, #f1f5f8 45%, transparent 100%),
+    linear-gradient(180deg, #d5dfe7 0%, #e4eaef 55%, #c9d5de 100%);
 }

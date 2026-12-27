@@ -18,7 +18,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="mx-auto max-w-7xl px-4 py-10 sm:px-8 lg:py-16">
+    <section id="contact" className="mx-auto max-w-[1400px] px-4 py-10 sm:px-8 lg:py-16">
       <div className="grid gap-10 rounded-3xl bg-well p-6 sm:p-10 lg:grid-cols-[4fr_6fr] lg:p-14">
         <div>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Get in touch</h2>

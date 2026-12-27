@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import VehicleExplorer from "@/components/VehicleExplorer";
+import Showroom from "@/components/Showroom";
+import Production from "@/components/Production";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -9,8 +9,8 @@ export default function Home() {
     <>
       <Header />
       <main>
-        <Hero />
-        <VehicleExplorer />
+        <Showroom />
+        <Production />
         <Contact />
       </main>
       <Footer />

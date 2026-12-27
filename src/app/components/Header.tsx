@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-ink/10 bg-panel">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
+      <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8">
         <Link href="/" className="flex h-11 items-center">
           <Image src="/assets/logo.svg" alt="Supreme Group home" width={160} height={42} className="h-8 w-auto sm:h-10" priority />
         </Link>
